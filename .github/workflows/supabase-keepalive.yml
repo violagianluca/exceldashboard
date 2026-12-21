@@ -11,4 +11,4 @@ jobs:
     steps:
       - name: Ping Supabase Database
         run: |
-          curl -f -s -S "${{ secrets.SUPABASE_URL }}/rest/v1/budget?select=*&limit=1" -H "apikey: ${{ secrets.SUPABASE_KEY }}"
+          curl --fail-with-body -s -S "${{ secrets.SUPABASE_URL }}/rest/v1/budget?select=*&limit=1" -H "apikey: ${{ secrets.SUPABASE_KEY }}"
