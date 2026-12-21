@@ -1,4 +1,4 @@
-     name: Keep Supabase Alive
+name: Keep Supabase Alive
 
 on:
   schedule:
@@ -10,18 +10,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ping Supabase Database
-        run: |
-          response=$(curl -s -w "\n%{http_code}" \
-            -X GET "${{ secrets.SUPABASE_URL }}/rest/v1/budget?select=*&limit=1" \
-            -H "apikey: ${{ secrets.SUPABASE_KEY }}")
-          
-          body=$(echo "$response" | head -n -1)
-          status=$(echo "$response" | tail -n 1)
-          
-          echo "HTTP Status: $status"
-          echo "Response Body: $body"
-          
-          if [ "$status" -ne 200 ]; then
-            exit 1
-          fi
-
+        run: curl -f -s -S "${{ secrets.SUPABASE_URL }}/rest/v1/budget?select=*&limit=1" -H "apikey: ${{ secrets.SUPABASE_KEY }}"
